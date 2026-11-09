@@ -179,12 +179,6 @@ nav.top .home-link{opacity:.85;text-decoration:none;font-size:14px}
 .tappa p{margin:0;color:var(--soft)}
 .tappa .btn{align-self:flex-start;margin-top:auto}
 .venue{margin:0 0 18px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-.venue img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.venue img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;max-height:520px}
 .venue figcaption{padding:10px 14px;font-size:14px;color:var(--soft);background:var(--surface)}
 @media (max-width:720px){.tappe{grid-template-columns:1fr}}
-.albo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:18px}
-.albo ul{list-style:none;margin:10px 0 0;padding:0}
-.albo li{display:flex;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);color:var(--soft)}
-.albo li:last-child{border-bottom:none}
-.albo li b{min-width:120px;color:var(--ink)}
-@media (max-width:640px){.albo{grid-template-columns:1fr}}
