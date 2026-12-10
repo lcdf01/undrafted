@@ -37,7 +37,6 @@ nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:v
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--deep)}
 nav.top .wrap{display:flex;align-items:center;gap:20px;height:56px}
 .brand{font-family:var(--display);font-weight:900;font-size:24px;text-decoration:none;letter-spacing:.03em}
-.brand span{color:var(--sun)}
 nav.top ul{display:flex;gap:18px;list-style:none;margin:0 0 0 auto;padding:0;font-size:14px}
 nav.top ul a{text-decoration:none;opacity:.85}
 nav.top ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
@@ -162,13 +161,6 @@ footer a{opacity:.9}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{scroll-behavior:auto}.marquee-track{animation:none}}
 
 /* marchio UNDRAFTED */
-.wm{font-family:var(--display);font-weight:900;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
-.wm .un{position:relative;display:inline-block;color:var(--sun)}
-.wm .un::before,.wm .un::after{content:"";position:absolute;left:-6%;right:-6%;height:.1em;background:var(--sun);top:50%}
-.wm .un::before{transform:rotate(-24deg)}
-.wm .un::after{transform:translateY(-50%)}
-.wm small{display:block;font-size:.28em;letter-spacing:.32em;font-weight:700;opacity:.85}
-.brand.wm{font-size:22px}
 nav.top .home-link{opacity:.85;text-decoration:none;font-size:14px}
 .tappe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .tappa{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
@@ -182,3 +174,7 @@ nav.top .home-link{opacity:.85;text-decoration:none;font-size:14px}
 .venue img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;max-height:520px}
 .venue figcaption{padding:10px 14px;font-size:14px;color:var(--soft);background:var(--surface)}
 @media (max-width:720px){.tappe{grid-template-columns:1fr}}
+.brand{display:inline-block;line-height:0}
+.brand img{display:block;width:130px;height:auto}
+.hero h1.logo-hero{line-height:0}
+.logo-hero img{display:block;width:min(100%,820px);height:auto}
