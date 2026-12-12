@@ -186,3 +186,4 @@ nav.top .home-link{opacity:.85;text-decoration:none;font-size:14px}
 .marquee + .pause{margin-top:12px}
 .car-nav .pause{width:auto;height:auto;font-size:13px;margin-right:auto}
 .hero-pause{position:absolute;z-index:2;right:max(16px,env(safe-area-inset-right,0px));bottom:16px;background:rgba(7,40,47,.6);color:var(--on-deep);border-color:rgba(241,250,251,.4)}
+.signup p a{color:inherit;text-decoration-thickness:1px;text-underline-offset:2px}
