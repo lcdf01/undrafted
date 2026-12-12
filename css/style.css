@@ -164,17 +164,18 @@ footer a{opacity:.9}
 nav.top .home-link{opacity:.85;text-decoration:none;font-size:14px}
 .tappe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .tappa{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.tappa img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.tappa img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .tappa .ph{aspect-ratio:16/9;display:grid;place-items:center;color:var(--soft);background:repeating-linear-gradient(135deg,transparent 0 12px,rgba(14,110,126,.08) 12px 24px);font-family:var(--display);font-size:28px;font-weight:800}
 .tappa .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
 .tappa .num{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--pool);font-weight:600}
 .tappa p{margin:0;color:var(--soft)}
 .tappa .btn{align-self:flex-start;margin-top:auto}
 .venue{margin:0 0 18px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-.venue img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;max-height:520px}
+.venue img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;max-height:520px}
 .venue figcaption{padding:10px 14px;font-size:14px;color:var(--soft);background:var(--surface)}
 @media (max-width:720px){.tappe{grid-template-columns:1fr}}
 .brand{display:inline-block;line-height:0}
 .brand img{display:block;width:130px;height:auto}
 .hero h1.logo-hero{line-height:0}
 .logo-hero img{display:block;width:min(100%,820px);height:auto}
+.tbd-solid{background:var(--sun);color:#1B1400}

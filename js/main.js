@@ -24,6 +24,10 @@
     if(!reduce) setInterval(function(){ if(!paused && !document.hidden) next(); },3500);
   });
   var bgs=document.querySelectorAll('.hero-bg img'),bi=0;
-  if(bgs.length>1 && !reduce) setInterval(function(){ bgs[bi].classList.remove('on'); bi=(bi+1)%bgs.length; bgs[bi].classList.add('on'); },5000);
+  // Le foto dopo la prima si scaricano solo a pagina caricata, e mai con il movimento ridotto.
+  if(bgs.length>1 && !reduce) window.addEventListener('load',function(){
+    bgs.forEach(function(i){ if(i.dataset.src) i.src=i.dataset.src; });
+    setInterval(function(){ var n=bgs[(bi+1)%bgs.length]; if(!n.complete) return; bgs[bi].classList.remove('on'); bi=(bi+1)%bgs.length; n.classList.add('on'); },5000);
+  });
   document.querySelectorAll('#menu-list a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false')})});
 })();
