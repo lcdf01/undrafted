@@ -191,3 +191,16 @@ nav.top .home-link{opacity:.85;text-decoration:none;font-size:14px}
 /* logo della tappa WLA 2027 */
 .tappa-logo{margin:4px 0 8px}
 .tappa-logo img{display:block;width:clamp(200px,32vw,320px);height:auto}
+/* video da Instagram: il video si carica solo al clic */
+.video .slide{flex-basis:min(78%,300px);container-type:inline-size}
+.cover{display:block;position:relative}
+.cover:focus-visible{outline-offset:-3px}
+.slide .cover img{aspect-ratio:4/5}
+.play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--cta)}
+.play::after{content:"";position:absolute;inset:0;margin:auto;left:5px;width:20px;height:24px;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+.cover:hover .play{background:var(--deep)}
+.video iframe{display:block;width:100%;height:calc(125cqw + 200px);border:0;background:#fff}
+.video .txt{padding:14px 16px 18px}
+.video .txt p{margin:0;color:var(--soft)}
+.video .num{font-size:13px;color:var(--soft)}
+.note{margin:12px 0 0;font-size:14px;color:var(--soft)}

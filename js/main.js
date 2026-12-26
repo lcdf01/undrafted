@@ -40,5 +40,17 @@
   document.querySelectorAll('[data-pause=marquee]').forEach(function(b){
     pauser(b); b.addEventListener('click',function(){ b.previousElementSibling.classList.toggle('is-paused'); });
   });
+  // Il video di Instagram sostituisce la foto solo quando lo si apre (vedi privacy.html#cookie).
+  document.querySelectorAll('[data-reel]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      if(e.ctrlKey||e.metaKey||e.shiftKey) return;
+      e.preventDefault();
+      var f=document.createElement('iframe');
+      f.src='https://www.instagram.com/reel/'+encodeURIComponent(a.dataset.reel)+'/embed/';
+      f.title=a.getAttribute('aria-label').replace('Guarda il video','Video di Instagram');
+      f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';
+      a.replaceWith(f); f.focus();
+    });
+  });
   document.querySelectorAll('#menu-list a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false')})});
 })();
