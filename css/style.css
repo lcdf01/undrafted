@@ -206,3 +206,16 @@ nav.top .home-link{opacity:.85;text-decoration:none;font-size:14px}
 .note{margin:12px 0 0;font-size:14px;color:var(--soft)}
 .tappa-logo .marchio{width:180px;margin-bottom:12px}
 .albo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-bottom:16px}
+
+/* passaggio fluido tra le pagine (il nome "marchio" lo assegna js/transizioni.js) */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  nav.top{view-transition-name:menu}
+  .tappa-logo img:not(.marchio){view-transition-name:logo-tappa}
+}
+::view-transition-group(menu){z-index:1}
+::view-transition-group(marchio){z-index:2}
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.3,0,.1,1)}
+::view-transition-new(logo-tappa):only-child{animation:logo-appare .5s .25s cubic-bezier(.2,.8,.2,1) both}
+::view-transition-old(logo-tappa):only-child{animation:logo-appare .25s ease-in reverse both}
+@keyframes logo-appare{from{opacity:0;transform:scale(.7)}}
