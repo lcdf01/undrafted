@@ -27,3 +27,15 @@
   window.addEventListener('pageswap',muovi);
   window.addEventListener('pagereveal',muovi);
 })();
+
+// Foto dietro la testata in ordine casuale: a ogni visita cambia anche la prima. Si chiama appena sotto le foto,
+// prima che la pagina si veda; js/main.js le fa girare e rimescola a ogni giro.
+function mescola(a){
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)),x=a[i]; a[i]=a[j]; a[j]=x; }
+  return a;
+}
+function fotoCasuali(){
+  var box=document.querySelector('.hero-bg'),foto=mescola(Array.from(box.children));
+  foto.forEach(function(i){ box.appendChild(i); });
+  foto[0].fetchPriority='high'; foto[0].src=foto[0].dataset.src; foto[0].className='on';
+}
