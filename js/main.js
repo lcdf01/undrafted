@@ -68,6 +68,12 @@
         var t=String(val[i]).padStart(g.length,'0');
         g.forEach(function(c,k){ n++; if(primo) gira(c,t[k],5+n*2); else if(c.dataset.v!==t[k]) gira(c,t[k],0); c.dataset.v=t[k]; });
       });
+      // Su un dispositivo lento i giri potrebbero restare a metà: dopo 2 secondi si mostra comunque il valore giusto.
+      setTimeout(function(){ gruppi.forEach(function(g){ g.forEach(function(c){
+        if(c.textContent===c.dataset.v) return;
+        if(c.getAnimations) c.getAnimations().forEach(function(a){ a.cancel(); });
+        c.textContent=c.dataset.v;
+      }); }); },2000);
     };
     var parti=function(){ setTimeout(function(){ conta(true); orologio=setInterval(conta,5000); },intro?900:250); };
     if(!('IntersectionObserver' in window) || Date.now()>=apre) parti();
