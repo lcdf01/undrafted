@@ -21,13 +21,13 @@
     c.addEventListener('touchend',function(){setTimeout(function(){paused=false},4000)},{passive:true});
     if(!reduce) setInterval(function(){ if(!paused && !stopped() && !document.hidden) next(); },3500);
   });
-  var bgs=Array.from(document.querySelectorAll('.hero-bg img')),bi=0;
+  var bgs=Array.from(document.querySelectorAll('.hero-bg img[data-src]')),bi=0;
   // Ogni foto si scarica solo poco prima del suo turno, a pagina caricata, e mai con il movimento ridotto.
   if(bgs.length>1 && !reduce) window.addEventListener('load',function(){
     function prossima(){
       // Finito il giro si rimescola, tenendo per prima la foto che si vede così non si ripete subito.
       if(bi===bgs.length-1){ var ora=bgs.pop(); bgs=[ora].concat(mescola(bgs)); bi=0; }
-      var n=bgs[bi+1]; if(!n.getAttribute('src')) n.src=n.dataset.src; return n;
+      var n=bgs[bi+1]; caricaFoto(n); return n;
     }
     prossima();
     var stopped=pauser(document.querySelector('[data-pause=hero]'));

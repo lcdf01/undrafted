@@ -34,8 +34,14 @@ function mescola(a){
   for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)),x=a[i]; a[i]=a[j]; a[j]=x; }
   return a;
 }
+// scarica una foto e le mette dietro la sua copia sfocata, che si vede solo sugli schermi larghi
+function caricaFoto(i){
+  if(i.getAttribute('src')) return;
+  i.src=i.dataset.src;
+  var c=new Image(); c.alt=''; c.className='sfocata'; c.src=i.src; i.before(c);
+}
 function fotoCasuali(){
   var box=document.querySelector('.hero-bg'),foto=mescola(Array.from(box.children));
   foto.forEach(function(i){ box.appendChild(i); });
-  foto[0].fetchPriority='high'; foto[0].src=foto[0].dataset.src; foto[0].classList.add('on');
+  foto[0].fetchPriority='high'; caricaFoto(foto[0]); foto[0].classList.add('on');
 }
