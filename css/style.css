@@ -236,10 +236,20 @@ nav.top .home-link{opacity:.85;text-decoration:none;font-size:14px}
 }
 @keyframes comparsa{from{opacity:0;transform:translateY(36px)}}
 
-/* apertura iscrizioni: cifre da tabellone */
+/* pulsanti: al passaggio del mouse diventano rosa e si ingrandiscono */
+.signup .btn:not(.ghost){background:#fff;border-color:#fff;color:var(--cta)}
+.btn{transition:transform .2s ease-out,background-color .2s,border-color .2s,color .2s,box-shadow .2s}
+@media (hover:hover){
+  .btn:hover,.btn.ghost:hover{background:#DB1673;border-color:#DB1673;color:#fff!important;transform:scale(1.08);box-shadow:0 6px 20px rgba(219,22,115,.4)}
+  .signup .btn:hover{background:#DB1673;border-color:#fff}
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none!important}}
+
+/* conti alla rovescia: cifre da tabellone */
 header.hero:has(.apertura){padding-block:64px}
 @media (max-width:520px){header.hero:has(.apertura){padding-block:36px 72px}}
 .apertura{margin-top:22px}
+.apertura + .cta{margin-top:28px}
 .apertura p{margin:0 0 10px}
 .tabellone{margin:0}
 .tabellone span{margin-top:6px}
