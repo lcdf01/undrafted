@@ -18,6 +18,13 @@
 <link rel="preload" href="img/logo/undrafted.svg" as="image">
 <link rel="prefetch" href="img/logo/3wlacup-2027.svg">
 <script src="js/transizioni.js"></script>
+<script>
+// Il logo si compone solo la prima volta che si apre la home (vedi js/main.js e privacy.html#cookie).
+try{
+  if(!location.hash && !localStorage.getItem('logo-visto') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro');
+  localStorage.setItem('logo-visto','1');
+}catch(e){}
+</script>
 <link rel="icon" type="image/png" sizes="192x192" href="img/logo/icona-192.png">
 <link rel="icon" type="image/svg+xml" href="img/logo/monogramma.svg">
 <link rel="apple-touch-icon" href="img/logo/icona-192.png">
@@ -55,9 +62,23 @@
       <a class="btn ghost" href="wla.html">Tappa WLA · 12 giugno</a>
       <a class="btn ghost" href="https://form.jotform.com/251352451014343" target="_blank" rel="noopener">Modulo d’iscrizione</a>
     </div>
-    <p style="margin:14px 0 0">Le iscrizioni aprono a <strong>marzo 2027</strong>.</p>
+    <!-- Apertura iscrizioni: per spostarla cambia la data in data-apertura e nel testo sotto (e nel modulo Jotform). -->
+    <div class="apertura" id="apertura" data-apertura="2027-03-01T00:00:00+01:00">
+      <p>Le iscrizioni aprono il <strong>1° marzo 2027</strong> <span class="tbd">data da confermare</span></p>
+      <div class="count tabellone">
+        <div><b data-cifre="2">00</b><span>giorni</span></div>
+        <div><b data-cifre="2">00</b><span>ore</span></div>
+        <div><b data-cifre="2">00</b><span>minuti</span></div>
+      </div>
+    </div>
   </div>
 </header>
+
+<!-- Striscia che scorre: basta scrivere le voci una volta, js/main.js le ripete. -->
+<div class="striscia">
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><div class="nastro"><span>Basket 3v3</span><span>Beach volley</span><span>12 giugno 2027</span><span>Piscina e chioschi</span><span>Bravi e Belli</span><span>Coppa Chiosco</span></div></div></div>
+  <button type="button" class="pause" data-pause="marquee" aria-label="Ferma o riprendi la striscia" hidden>Ferma</button>
+</div>
 
 <section id="tappe">
   <div class="wrap">
