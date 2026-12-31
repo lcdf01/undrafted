@@ -26,14 +26,19 @@ strong{color:var(--ink)}
 a{color:var(--pool)}
 .tbd{background:rgba(242,183,5,.25);border-radius:4px;padding:0 4px;color:var(--ink)}
 .draft{background:var(--sun);color:#1B1400;font-size:13px;text-align:center;padding:6px 16px}
+[data-titolo]{width:fit-content}
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+::view-transition-group(titolo-volley){z-index:3}
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.3,0,.1,1)}
 </style>
+<link rel="expect" href="#top" blocking="render">
+<script src="js/transizioni.js"></script>
 <link rel="icon" type="image/png" sizes="192x192" href="img/logo/icona-192.png">
 <link rel="icon" type="image/svg+xml" href="img/logo/monogramma.svg">
 <link rel="apple-touch-icon" href="img/logo/icona-192.png">
 </head>
 <body>
-<header><div class="wrap"><a href="wla.html">← Torna a UNDRAFTED WLA Cup</a><h1>Beach volley</h1><p>Regolamento · UNDRAFTED WLA Cup 2027 · WLA di Premariacco · sabato 12 giugno 2027</p></div></header>
+<header id="top"><div class="wrap"><a href="wla.html">← Torna a UNDRAFTED WLA Cup</a><h1 data-titolo="volley">Beach volley</h1><p>Regolamento · UNDRAFTED WLA Cup 2027 · WLA di Premariacco · sabato 12 giugno 2027</p></div></header>
 <main class="wrap">
 <p>Il torneo di beach volley affianca il 3x3 di basket nella stessa giornata, sul campo da beach del WLA.</p>
 

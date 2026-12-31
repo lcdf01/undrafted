@@ -40,6 +40,22 @@
   document.querySelectorAll('[data-pause=marquee]').forEach(function(b){
     pauser(b); b.addEventListener('click',function(){ b.previousElementSibling.classList.toggle('is-paused'); });
   });
+  // I numeri salgono da zero quando si arriva alla sezione.
+  if(!reduce && 'IntersectionObserver' in window) document.querySelectorAll('#numeri .big').forEach(function(el){
+    var testo=el.textContent,m=/^(\d+)(.*)$/.exec(testo);
+    if(!m || el.getBoundingClientRect().top<innerHeight) return;
+    el.textContent='0'+m[2];
+    new IntersectionObserver(function(v,oss){
+      if(!v.some(function(x){return x.isIntersecting})) return;
+      oss.disconnect();
+      var inizio=performance.now();
+      (function passo(ora){
+        var t=Math.min(1,Math.max(0,(ora-inizio)/1200));
+        el.textContent=t<1?Math.round(m[1]*(1-Math.pow(1-t,3)))+m[2]:testo;
+        if(t<1) requestAnimationFrame(passo);
+      })(inizio);
+    },{threshold:.6}).observe(el);
+  });
   // Il video di Instagram sostituisce la foto solo quando lo si apre (vedi privacy.html#cookie).
   document.querySelectorAll('[data-reel]').forEach(function(a){
     a.addEventListener('click',function(e){

@@ -207,15 +207,31 @@ nav.top .home-link{opacity:.85;text-decoration:none;font-size:14px}
 .tappa-logo .marchio{width:180px;margin-bottom:12px}
 .albo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-bottom:16px}
 
-/* passaggio fluido tra le pagine (il nome "marchio" lo assegna js/transizioni.js) */
+/* passaggio fluido tra le pagine (i nomi marchio, foto, hero-testo e titolo-volley li assegna js/transizioni.js) */
 @media (prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}
   nav.top{view-transition-name:menu}
   .tappa-logo img:not(.marchio){view-transition-name:logo-tappa}
 }
-::view-transition-group(menu){z-index:1}
-::view-transition-group(marchio){z-index:2}
+[data-titolo]{width:fit-content}
+::view-transition-group(hero-testo){z-index:1}
+::view-transition-group(menu){z-index:2}
+::view-transition-group(marchio),::view-transition-group(logo-tappa),::view-transition-group(titolo-volley){z-index:3}
+::view-transition-group(foto){overflow:clip}
+::view-transition-old(foto),::view-transition-new(foto){width:100%;height:100%;object-fit:cover}
 ::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.3,0,.1,1)}
 ::view-transition-new(logo-tappa):only-child{animation:logo-appare .5s .25s cubic-bezier(.2,.8,.2,1) both}
 ::view-transition-old(logo-tappa):only-child{animation:logo-appare .25s ease-in reverse both}
 @keyframes logo-appare{from{opacity:0;transform:scale(.7)}}
+
+/* comparsa scorrendo la pagina: dove il browser non la supporta il contenuto è già al suo posto */
+@media screen and (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()) and (animation-range:entry){
+    section :is(.kicker,h2,.lead,.bracket,.rules li,.timeline li,.tappa,.card,.pay,.carousel,.venue,.track.video){
+      animation:comparsa linear both;animation-timeline:view();animation-range:entry 0px entry 180px}
+    :is(.grid,.tappe,.price,.albo) > :nth-child(2){animation-range:entry 40px entry 220px}
+    .g5 > :nth-child(3){animation-range:entry 70px entry 250px}
+    .g5 > :nth-child(n+4){animation-range:entry 100px entry 280px}
+  }
+}
+@keyframes comparsa{from{opacity:0;transform:translateY(36px)}}
