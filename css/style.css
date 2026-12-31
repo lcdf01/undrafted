@@ -264,16 +264,19 @@ header.hero:has(.apertura){padding-block:64px}
 @keyframes logo-nascosto{from{opacity:0}to{opacity:1}}
 .logo-hero .pezzo{position:absolute;inset:0;width:100%;max-width:820px;will-change:transform}
 
-/* testata sugli schermi larghi: foto a tutta larghezza, scritta più piccola in basso a sinistra così le persone si vedono */
+/* testata: dietro ogni foto c'è una sua copia sfocata (la crea js/transizioni.js) che riempie lo spazio a sinistra */
+.hero-bg img.sfocata{display:none}
 @media (min-width:900px){
-  header.hero:has(.hero-bg){display:flex;align-items:flex-end;min-height:min(calc(100svh - 60px),860px);padding-block:48px 56px}
-  header.hero:has(.hero-bg) .wrap{width:100%}
-  /* lo scuro segue la colonna della scritta (centrata, 1048px) e poi sparisce */
-  .hero-bg::after{background:linear-gradient(90deg,rgba(34,35,39,.8) 0%,rgba(34,35,39,.76) calc(50% - 320px),rgba(34,35,39,.6) calc(50% - 60px),rgba(34,35,39,.05) calc(50% + 300px)),linear-gradient(0deg,rgba(34,35,39,.55) 0%,transparent 45%)}
+  header.hero:has(.hero-bg){display:flex;align-items:flex-end;min-height:calc(100svh - 60px);padding-block:48px 56px}
+  header.hero:has(.hero-bg) .wrap{width:100%;max-width:none;padding-inline:clamp(28px,3.5vw,72px)}
+  /* foto quasi intere, appoggiate a destra; a sinistra sfumano nella loro copia sfocata */
+  .hero-bg img[data-src]{left:auto;right:0;width:84%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+  .hero-bg img.verticale{width:62%}
+  .hero-bg img.sfocata{display:block;filter:blur(28px);transform:scale(1.12)}
+  .hero-bg img.sfocata:has(+ .on){opacity:1}
+  .hero-bg::after{background:linear-gradient(90deg,rgba(34,35,39,.66) 0%,rgba(34,35,39,.5) 32%,rgba(34,35,39,.04) 66%),linear-gradient(0deg,rgba(34,35,39,.5) 0%,transparent 40%)}
   header.hero:has(.hero-bg) .kicker{color:var(--on-deep)}
-  .hero .tappa-logo img:not(.marchio){width:240px}
+  .logo-hero img,.logo-hero .pezzo{max-width:min(820px,52vw)}
+  .hero .tappa-logo img:not(.marchio){width:280px}
   .hero .when > div{max-width:200px}
-  .logo-hero img,.logo-hero .pezzo{max-width:500px}
-  /* chi è al centro della foto finisce a destra della scritta: la foto si allarga oltre il bordo destro */
-  .hero-bg img.ampia{width:128%}
 }
