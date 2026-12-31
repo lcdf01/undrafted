@@ -1,13 +1,4 @@
 (function(){
-  var target=new Date('2027-06-12T09:30:00+02:00').getTime();
-  function tick(){
-    var ms=Math.max(0,target-Date.now());
-    var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
-    document.getElementById('cd-d').textContent=d;
-    document.getElementById('cd-h').textContent=h;
-    document.getElementById('cd-m').textContent=m;
-  }
-  if(document.getElementById('cd-d')){ tick(); setInterval(tick,30000); }
   var nav=document.getElementById('nav'),btn=document.getElementById('menu');
   btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -40,10 +31,10 @@
   document.querySelectorAll('[data-pause=marquee]').forEach(function(b){
     pauser(b); b.addEventListener('click',function(){ b.previousElementSibling.classList.toggle('is-paused'); });
   });
-  // Conto alla rovescia per l'apertura delle iscrizioni: le cifre girano come su un tabellone.
-  var ap=document.getElementById('apertura'),intro=document.documentElement.classList.contains('intro');
-  if(ap){
-    var apre=new Date(ap.dataset.apertura).getTime(),gruppi=[];
+  // Conti alla rovescia (iscrizioni nella home, torneo nella pagina della tappa): le cifre girano come su un tabellone.
+  var intro=document.documentElement.classList.contains('intro');
+  document.querySelectorAll('[data-conto]').forEach(function(ap){
+    var apre=new Date(ap.dataset.conto).getTime(),gruppi=[];
     ap.querySelectorAll('[data-cifre]').forEach(function(b){
       b.textContent='';
       var quante=gruppi.length?+b.dataset.cifre:Math.max(b.dataset.cifre,String(Math.floor((apre-Date.now())/864e5)).length);
@@ -60,7 +51,7 @@
     };
     var orologio,conta=function(primo){
       var ms=apre-Date.now();
-      if(ms<=0){ clearInterval(orologio); ap.innerHTML='<p><strong>Le iscrizioni sono aperte.</strong></p>'; return; }
+      if(ms<=0){ clearInterval(orologio); ap.innerHTML='<p><strong></strong></p>'; ap.querySelector('strong').textContent=ap.dataset.fine; return; }
       var min=Math.ceil(ms/6e4),val=[Math.floor(min/1440),Math.floor(min%1440/60),min%60],n=0;
       gruppi.forEach(function(g,i){
         var t=String(val[i]).padStart(g.length,'0');
@@ -78,7 +69,7 @@
     else new IntersectionObserver(function(v,oss){
       if(v.some(function(x){return x.isIntersecting})){ oss.disconnect(); parti(); }
     },{threshold:.5}).observe(ap.querySelector('.tabellone'));
-  }
+  });
 
   // Prima visita: i pezzi del logo arrivano da fuori e si uniscono. Riquadri [x1,y1,x2,y2] nelle misure del logo (1270x391).
   var logo=document.querySelector('.logo-hero img');
@@ -100,15 +91,6 @@
       logo.parentNode.querySelectorAll('.pezzo').forEach(function(c){c.remove()});
     },1200);
   }).catch(function(){});
-
-  // Piccolo rimbalzo dei pulsanti d'iscrizione, al passaggio del mouse e al tocco.
-  if(!reduce) document.querySelectorAll('a.btn[href*="251352451014343"],a.btn[href="#iscrizioni"]').forEach(function(b){
-    function rimbalza(e){
-      if(!b.animate || (e.type==='pointerenter' && e.pointerType!=='mouse')) return;
-      b.animate({transform:['none','translateY(-7px) scale(1.04)','translateY(0) scale(1.03,.95)','translateY(-3px)','none']},{duration:520,easing:'ease-out'});
-    }
-    b.addEventListener('pointerenter',rimbalza); b.addEventListener('pointerdown',rimbalza);
-  });
 
   // I numeri salgono da zero quando si arriva alla sezione.
   if(!reduce && 'IntersectionObserver' in window) document.querySelectorAll('#numeri .big').forEach(function(el){
