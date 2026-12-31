@@ -37,8 +37,6 @@
     var stopped=pauser(document.querySelector('[data-pause=hero]'));
     setInterval(function(){ if(stopped()) return; var n=bgs[(bi+1)%bgs.length]; if(!n.complete) return; bgs[bi].classList.remove('on'); bi=(bi+1)%bgs.length; n.classList.add('on'); },5000);
   });
-  // La striscia è scritta una volta sola nella pagina: qui si ripete quanto basta anche per gli schermi larghi.
-  if(!reduce) document.querySelectorAll('.nastro').forEach(function(n){ for(var i=0;i<5;i++) n.parentNode.appendChild(n.cloneNode(true)); });
   document.querySelectorAll('[data-pause=marquee]').forEach(function(b){
     pauser(b); b.addEventListener('click',function(){ b.previousElementSibling.classList.toggle('is-paused'); });
   });
