@@ -239,7 +239,7 @@ nav.top .home-link{opacity:.85;text-decoration:none;font-size:14px}
 /* pulsanti: al passaggio del mouse diventano rosa e si ingrandiscono */
 .signup .btn:not(.ghost){background:#fff;border-color:#fff;color:var(--cta)}
 .btn{transition:transform .2s ease-out,background-color .2s,border-color .2s,color .2s,box-shadow .2s}
-@media (hover:hover){
+@media (any-hover:hover){
   .btn:hover,.btn.ghost:hover{background:#DB1673;border-color:#DB1673;color:#fff!important;transform:scale(1.08);box-shadow:0 6px 20px rgba(219,22,115,.4)}
   .signup .btn:hover{background:#DB1673;border-color:#fff}
 }
