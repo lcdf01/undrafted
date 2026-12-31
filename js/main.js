@@ -22,15 +22,20 @@
     if(!reduce) setInterval(function(){ if(!paused && !stopped() && !document.hidden) next(); },3500);
   });
   var bgs=Array.from(document.querySelectorAll('.hero-bg img')),bi=0;
-  // Le foto dopo la prima si scaricano solo a pagina caricata, e mai con il movimento ridotto.
+  // Ogni foto si scarica solo poco prima del suo turno, a pagina caricata, e mai con il movimento ridotto.
   if(bgs.length>1 && !reduce) window.addEventListener('load',function(){
-    bgs.forEach(function(i){ if(!i.src) i.src=i.dataset.src; });
-    var stopped=pauser(document.querySelector('[data-pause=hero]'));
-    setInterval(function(){
-      if(stopped()) return;
+    function prossima(){
       // Finito il giro si rimescola, tenendo per prima la foto che si vede così non si ripete subito.
       if(bi===bgs.length-1){ var ora=bgs.pop(); bgs=[ora].concat(mescola(bgs)); bi=0; }
-      var n=bgs[(bi+1)%bgs.length]; if(!n.complete) return; bgs[bi].classList.remove('on'); bi=(bi+1)%bgs.length; n.classList.add('on'); },5000);
+      var n=bgs[bi+1]; if(!n.getAttribute('src')) n.src=n.dataset.src; return n;
+    }
+    prossima();
+    var stopped=pauser(document.querySelector('[data-pause=hero]'));
+    setInterval(function(){
+      if(stopped() || document.hidden) return;
+      var n=prossima(); if(!n.complete || !n.naturalWidth) return;
+      bgs[bi].classList.remove('on'); n.classList.add('on'); bi++; prossima();
+    },5000);
   });
   document.querySelectorAll('[data-pause=marquee]').forEach(function(b){
     pauser(b); b.addEventListener('click',function(){ b.previousElementSibling.classList.toggle('is-paused'); });

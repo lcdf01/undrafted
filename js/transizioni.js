@@ -37,5 +37,5 @@ function mescola(a){
 function fotoCasuali(){
   var box=document.querySelector('.hero-bg'),foto=mescola(Array.from(box.children));
   foto.forEach(function(i){ box.appendChild(i); });
-  foto[0].fetchPriority='high'; foto[0].src=foto[0].dataset.src; foto[0].className='on';
+  foto[0].fetchPriority='high'; foto[0].src=foto[0].dataset.src; foto[0].classList.add('on');
 }
