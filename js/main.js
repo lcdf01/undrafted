@@ -37,9 +37,75 @@
     var stopped=pauser(document.querySelector('[data-pause=hero]'));
     setInterval(function(){ if(stopped()) return; var n=bgs[(bi+1)%bgs.length]; if(!n.complete) return; bgs[bi].classList.remove('on'); bi=(bi+1)%bgs.length; n.classList.add('on'); },5000);
   });
+  // La striscia è scritta una volta sola nella pagina: qui si ripete quanto basta anche per gli schermi larghi.
+  if(!reduce) document.querySelectorAll('.nastro').forEach(function(n){ for(var i=0;i<5;i++) n.parentNode.appendChild(n.cloneNode(true)); });
   document.querySelectorAll('[data-pause=marquee]').forEach(function(b){
     pauser(b); b.addEventListener('click',function(){ b.previousElementSibling.classList.toggle('is-paused'); });
   });
+  // Conto alla rovescia per l'apertura delle iscrizioni: le cifre girano come su un tabellone.
+  var ap=document.getElementById('apertura'),intro=document.documentElement.classList.contains('intro');
+  if(ap){
+    var apre=new Date(ap.dataset.apertura).getTime(),gruppi=[];
+    ap.querySelectorAll('[data-cifre]').forEach(function(b){
+      b.textContent='';
+      var quante=gruppi.length?+b.dataset.cifre:Math.max(b.dataset.cifre,String(Math.floor((apre-Date.now())/864e5)).length);
+      var g=[]; for(var i=0;i<quante;i++){ var c=document.createElement('span'); c.className='cifra'; c.textContent='0'; b.appendChild(c); g.push(c); }
+      gruppi.push(g);
+    });
+    var gira=function(c,cifra,giri){
+      if(reduce || !c.animate){ c.textContent=cifra; return; }
+      var mezzo=giri?45:130;
+      c.animate({transform:['rotateX(0)','rotateX(-90deg)']},{duration:mezzo,easing:'ease-in'}).onfinish=function(){
+        c.textContent=giri?(+cifra+10-giri%10)%10:cifra;
+        c.animate({transform:['rotateX(90deg)','rotateX(0)']},{duration:mezzo,easing:'ease-out'}).onfinish=function(){ if(giri) gira(c,cifra,giri-1); };
+      };
+    };
+    var orologio,conta=function(primo){
+      var ms=apre-Date.now();
+      if(ms<=0){ clearInterval(orologio); ap.innerHTML='<p><strong>Le iscrizioni sono aperte.</strong></p>'; return; }
+      var min=Math.ceil(ms/6e4),val=[Math.floor(min/1440),Math.floor(min%1440/60),min%60],n=0;
+      gruppi.forEach(function(g,i){
+        var t=String(val[i]).padStart(g.length,'0');
+        g.forEach(function(c,k){ n++; if(primo) gira(c,t[k],5+n*2); else if(c.dataset.v!==t[k]) gira(c,t[k],0); c.dataset.v=t[k]; });
+      });
+    };
+    var parti=function(){ setTimeout(function(){ conta(true); orologio=setInterval(conta,5000); },intro?900:250); };
+    if(!('IntersectionObserver' in window) || Date.now()>=apre) parti();
+    else new IntersectionObserver(function(v,oss){
+      if(v.some(function(x){return x.isIntersecting})){ oss.disconnect(); parti(); }
+    },{threshold:.5}).observe(ap.querySelector('.tabellone'));
+  }
+
+  // Prima visita: i pezzi del logo arrivano da fuori e si uniscono. Riquadri [x1,y1,x2,y2] nelle misure del logo (1270x391).
+  var logo=document.querySelector('.logo-hero img');
+  if(intro && logo && logo.animate) logo.decode().then(function(){
+    var pezzi=[[0,0,83,163],[83,0,175,163],[0,163,175,322],[175,0,286,163],[286,0,350,163],[175,163,247,322],[247,163,350,322],
+      [350,0,501,322],[501,0,642,322],[642,0,789,322],[789,0,897,322],[897,0,1011,322],[1011,0,1122,322],[1122,0,1270,322],[1040,322,1270,391]];
+    pezzi.forEach(function(p,i){
+      var c=logo.cloneNode(),pc=function(v,tot){return v/tot*100+'%'};
+      c.alt=''; c.className='pezzo';
+      c.style.clipPath='inset('+[pc(p[1],391),pc(1270-p[2],1270),pc(391-p[3],391),pc(p[0],1270)].join(' ')+')';
+      c.style.transformOrigin=pc((p[0]+p[2])/2,1270)+' '+pc((p[1]+p[3])/2,391);
+      logo.parentNode.appendChild(c);
+      var a=i*2.4,x=Math.cos(a)*(90+i%3*40),y=Math.sin(a)*(80+i%4*30);
+      c.animate([{opacity:0,transform:'translate('+x+'px,'+y+'px) rotate('+(i%2?50:-50)+'deg) scale(.6)'},{opacity:1,offset:.35},{opacity:1,transform:'none'}],
+        {duration:750,delay:i*25,easing:'cubic-bezier(.2,.9,.25,1.08)',fill:'both'});
+    });
+    setTimeout(function(){
+      document.documentElement.classList.remove('intro');
+      logo.parentNode.querySelectorAll('.pezzo').forEach(function(c){c.remove()});
+    },1200);
+  }).catch(function(){});
+
+  // Piccolo rimbalzo dei pulsanti d'iscrizione, al passaggio del mouse e al tocco.
+  if(!reduce) document.querySelectorAll('a.btn[href*="251352451014343"],a.btn[href="#iscrizioni"]').forEach(function(b){
+    function rimbalza(e){
+      if(!b.animate || (e.type==='pointerenter' && e.pointerType!=='mouse')) return;
+      b.animate({transform:['none','translateY(-7px) scale(1.04)','translateY(0) scale(1.03,.95)','translateY(-3px)','none']},{duration:520,easing:'ease-out'});
+    }
+    b.addEventListener('pointerenter',rimbalza); b.addEventListener('pointerdown',rimbalza);
+  });
+
   // I numeri salgono da zero quando si arriva alla sezione.
   if(!reduce && 'IntersectionObserver' in window) document.querySelectorAll('#numeri .big').forEach(function(el){
     var testo=el.textContent,m=/^(\d+)(.*)$/.exec(testo);
